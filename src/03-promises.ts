@@ -5,13 +5,13 @@
  */
 
 /* ---------- 1. Promise<> ---------- */
-const getData = () => {
+const getData = (): Promise<string> => {
   return new Promise((resolve) => {
     setTimeout(() => resolve("Hello, TypeScript!"), 300);
   });
 };
 
-getData().then((result) => console.log(result)); // Hello, TypeScript!
+getData().then((result) => console.log(result.toUpperCase())); // Hello, TypeScript!
 
 /* ---------- 2. Promise<T> з об'єктом ---------- */
 interface User {
@@ -19,7 +19,7 @@ interface User {
   name: string;
 }
 
-const getUser = () => {
+const getUser = (): Promise<User> => {
   return new Promise((resolve) => {
     setTimeout(() => resolve({ id: 1, name: "Alice" }), 300);
   });
@@ -28,7 +28,7 @@ const getUser = () => {
 getUser().then((user) => console.log(user.name)); // Alice
 
 /* ---------- 3. Promise<T> з масивом об'єктів ---------- */
-const getUsers = () => {
+const getUsers = (): Promise<User[]> => {
   return new Promise((resolve) => {
     setTimeout(
       () =>
