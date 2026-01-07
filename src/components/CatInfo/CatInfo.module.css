@@ -1,0 +1,12 @@
+.card {
+  border-width: 2px;
+  border-style: solid;
+}
+
+.available {
+  border-color: green;
+}
+
+.taken {
+  border-color: red;
+}
