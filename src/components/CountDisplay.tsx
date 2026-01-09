@@ -3,6 +3,10 @@
  * - Рендериться у App
  */
 
-export default function CountDisplay() {
-  return <div>The current counter value is {/* count */}</div>;
+interface CountDisplayProps {
+  clicks: number
+}
+
+export default function CountDisplay({clicks}: CountDisplayProps) {
+  return <div>The current counter value is {clicks}</div>;
 }
