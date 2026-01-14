@@ -1,34 +1,37 @@
+// import OrderForm from "./OrderForm/OrderForm";
+
+import SearchForm from "./SearchForm/SearchForm";
+import ArticleList from "./ArticleList/ArticleList";
 import { useState } from "react";
-import ClickCounter from "./ClickCounter";
-import CountDisplay from "./CountDisplay";
-import TagWidget from "./TagWidget";
-import Dates from "./Dates";
+import type { Article } from "../types/articles";
+import { getArticles } from "../services/articleService";
 
 export default function App() {
-  const [clicks, setClick] = useState(0);
-  const [isOpen, setIsOpen] = useState(false);
+  const [articles, setArticles] = useState<Article[]>([]);
+  const [isLoading, setIsloading] = useState(false);
+  const [isError, setIsError] = useState(false);
 
-  const handleClick = () => {
-    setClick(clicks + 1);
-  };
-
-  const toggle = () => {
-    setIsOpen(!isOpen);
+  const handleSearch = async (topic: string) => {
+    try {
+      setIsError(false);
+      setIsloading(true);
+      const newArticles = await getArticles(topic);
+      setArticles(newArticles);
+    } catch {
+      setIsError(true);
+    } finally {
+      setIsloading(false);
+    }
   };
 
   return (
     <>
-      <button onClick={toggle}>{isOpen ? "Hide" : "Show"}</button>
-      {isOpen && (
-        <>
-          <CountDisplay clicks={clicks} />
-          <ClickCounter onUpdate={handleClick} />
-          <ClickCounter onUpdate={handleClick} />
-          <ClickCounter onUpdate={handleClick} />
-        </>
-      )}
-      <TagWidget />
-      <Dates/>
+      <h1>Forms and HTTP requests</h1>
+      {/* <OrderForm /> */}
+      <SearchForm onSearch={handleSearch} />
+      {isLoading && <h1>Loading...</h1>}
+      {isError && <h1>Whoops! Something went wrong...</h1>}
+      {articles.length > 0 && <ArticleList items={articles} />}
     </>
   );
 }
