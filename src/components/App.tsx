@@ -1,37 +1,59 @@
-// import OrderForm from "./OrderForm/OrderForm";
-
-import SearchForm from "./SearchForm/SearchForm";
-import ArticleList from "./ArticleList/ArticleList";
-import { useState } from "react";
-import type { Article } from "../types/articles";
-import { getArticles } from "../services/articleService";
+// import axios from "axios";
+// import { useState, useEffect } from "react";
+import { useLocalStorage } from "usehooks-ts";
+import Sidebar from "./Sidebar";
+// import Timer from "./Timer";
 
 export default function App() {
-  const [articles, setArticles] = useState<Article[]>([]);
-  const [isLoading, setIsloading] = useState(false);
-  const [isError, setIsError] = useState(false);
+  // const [user, setUser] = useState(null);
+  // const [count, setCount] = useState(1);
+  // const [date, setDate] = useState(Date.now());
 
-  const handleSearch = async (topic: string) => {
-    try {
-      setIsError(false);
-      setIsloading(true);
-      const newArticles = await getArticles(topic);
-      setArticles(newArticles);
-    } catch {
-      setIsError(true);
-    } finally {
-      setIsloading(false);
-    }
-  };
+  // const [isTimerVisible, setIsTimerVisible] = useState(false);
+
+  // const [isSidebarOpen, setIsSidebarOpen] = useState(() => {
+  //   const savedState = localStorage.getItem('sidebar-state')
+  //   if (savedState) {
+  //      return JSON.parse(savedState)
+  //   }
+  //  return false
+  // });
+
+  // useEffect(() => {
+  //   localStorage.setItem("sidebar-state", JSON.stringify(isSidebarOpen));
+  // }, [isSidebarOpen]);
+
+  // console.log("render");
+
+  // useEffect(() => {
+  //   console.log("useEffect");
+  //   const fetchUser = async () => {
+  //     const res = await axios.get(`https://swapi.info/api/people/${count}`);
+  //     setUser(res.data);
+  //   };
+  //   fetchUser();
+  //   // axios.get('https://swapi.info/api/people/1').then(res => setUser(res.data))
+
+  //   // return () => {
+  //   //   console.log('here')
+  //   // }
+  // }, [count]);
+
+  const [isSidebarOpen, setIsSidebarOpen] = useLocalStorage('sidebar-state', false)
+
+  const openSidebar = () => setIsSidebarOpen(true);
+  const closeSidebar = () => setIsSidebarOpen(false);
 
   return (
     <>
-      <h1>Forms and HTTP requests</h1>
-      {/* <OrderForm /> */}
-      <SearchForm onSearch={handleSearch} />
-      {isLoading && <h1>Loading...</h1>}
-      {isError && <h1>Whoops! Something went wrong...</h1>}
-      {articles.length > 0 && <ArticleList items={articles} />}
+      <h1>Side effects</h1>
+      <button onClick={openSidebar}>Open sidebare</button>
+      {isSidebarOpen && <Sidebar onClose={closeSidebar} />}
+      {/* <button onClick={() => setIsTimerVisible(!isTimerVisible)}>Toggle timer</button>
+      {isTimerVisible && <Timer />} */}
+      {/* <button onClick={() => setCount(count + 1)}>Count: {count}</button> */}
+      {/* <button onClick={() => setDate(Date.now())}>Date: {date}</button> */}
+      {/* {user && <pre>{JSON.stringify(user, null, 2)}</pre>} */}
     </>
   );
 }
