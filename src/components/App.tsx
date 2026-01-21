@@ -1,59 +1,69 @@
-// import axios from "axios";
-// import { useState, useEffect } from "react";
-import { useLocalStorage } from "usehooks-ts";
-import Sidebar from "./Sidebar";
-// import Timer from "./Timer";
+// import SwapiExample from "./SwapiExample";
+
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
+import { fetchArticles } from "../services/articleService";
+import ArticleList from "./ArticleList";
+import SearchForm from "./SearchForm";
+import { useState } from "react";
+import ReactPaginate from "react-paginate";
+import css from "./App.module.css";
 
 export default function App() {
-  // const [user, setUser] = useState(null);
-  // const [count, setCount] = useState(1);
-  // const [date, setDate] = useState(Date.now());
+  const [topic, setTopic] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // const [isTimerVisible, setIsTimerVisible] = useState(false);
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["articles", topic, currentPage],
+    queryFn: () => fetchArticles(topic, currentPage),
+    enabled: topic.trim().length > 0,
+    placeholderData: keepPreviousData
+  });
 
-  // const [isSidebarOpen, setIsSidebarOpen] = useState(() => {
-  //   const savedState = localStorage.getItem('sidebar-state')
-  //   if (savedState) {
-  //      return JSON.parse(savedState)
-  //   }
-  //  return false
-  // });
-
-  // useEffect(() => {
-  //   localStorage.setItem("sidebar-state", JSON.stringify(isSidebarOpen));
-  // }, [isSidebarOpen]);
-
-  // console.log("render");
-
-  // useEffect(() => {
-  //   console.log("useEffect");
-  //   const fetchUser = async () => {
-  //     const res = await axios.get(`https://swapi.info/api/people/${count}`);
-  //     setUser(res.data);
-  //   };
-  //   fetchUser();
-  //   // axios.get('https://swapi.info/api/people/1').then(res => setUser(res.data))
-
-  //   // return () => {
-  //   //   console.log('here')
-  //   // }
-  // }, [count]);
-
-  const [isSidebarOpen, setIsSidebarOpen] = useLocalStorage('sidebar-state', false)
-
-  const openSidebar = () => setIsSidebarOpen(true);
-  const closeSidebar = () => setIsSidebarOpen(false);
+  const handleSubmit = (newTopic: string) => {
+    setTopic(newTopic);
+    setCurrentPage(1);
+  };
 
   return (
     <>
-      <h1>Side effects</h1>
-      <button onClick={openSidebar}>Open sidebare</button>
-      {isSidebarOpen && <Sidebar onClose={closeSidebar} />}
-      {/* <button onClick={() => setIsTimerVisible(!isTimerVisible)}>Toggle timer</button>
-      {isTimerVisible && <Timer />} */}
-      {/* <button onClick={() => setCount(count + 1)}>Count: {count}</button> */}
-      {/* <button onClick={() => setDate(Date.now())}>Date: {date}</button> */}
-      {/* {user && <pre>{JSON.stringify(user, null, 2)}</pre>} */}
+      <h1>TanStack Query</h1>
+      {isLoading && <strong>Loading...</strong>}
+      {isError && <strong>Error!!!</strong>}
+      <SearchForm onSubmit={handleSubmit} />
+      <ReactPaginate
+        breakLabel="..."
+        nextLabel=">"
+        previousLabel="<"
+        onPageChange={({ selected }) => setCurrentPage(selected + 1)}
+        pageRangeDisplayed={7}
+        marginPagesDisplayed={3}
+        pageCount={data?.nbPages ?? 0}
+        renderOnZeroPageCount={null}
+        containerClassName={css.pagination}
+        activeClassName={css.active}
+        forcePage={currentPage - 1}
+      />
+      {data && data.hits.length > 0 && <ArticleList items={data.hits} />}
+      {/* <SwapiExample/> */}
     </>
   );
 }
+
+// import { useState } from "react";
+
+// export default function App() {
+//   const [clicks, setClick] = useState(0);
+
+//   const handleClick = () => {
+//     // setClick(clicks + 1 );
+//     // setClick(clicks + 1);
+//     setClick((prevState) => prevState + 1);
+//     setClick((prevState) => prevState + 1);
+//   };
+
+//   return (
+//     <>
+//       <button onClick={handleClick}>{clicks}</button>
+//     </>
+//   );
+// }
