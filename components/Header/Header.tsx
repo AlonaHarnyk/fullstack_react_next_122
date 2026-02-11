@@ -3,9 +3,15 @@ import Link from "next/link";
 export default function AppHeader() {
   return (
     <header>
-      <Link href="/">Home</Link>
-      <Link href="/posts">Posts</Link>
-      <Link href="/tasks">Tasks</Link>
+      <ul>
+        <li>
+          {" "}
+          <Link href="/">Home</Link>
+        </li>
+        <li>
+          <Link href="/inbox">Inbox</Link>
+        </li>
+      </ul>
     </header>
   );
 }
