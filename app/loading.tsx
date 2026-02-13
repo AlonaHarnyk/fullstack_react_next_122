@@ -1,3 +1,3 @@
 export default function Loading() {
-    return <strong>LOADING...</strong>
+  return <div>LOADING...</div>;
 }
