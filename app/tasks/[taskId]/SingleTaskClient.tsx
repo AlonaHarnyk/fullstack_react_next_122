@@ -16,7 +16,7 @@ export default function SingleTaskClient() {
   return (
     <>
       <p>{data?.text}</p>
-      <button>Edit</button>
+      <p>Completed: {data?.completed.toString()}</p>
     </>
   );
 }

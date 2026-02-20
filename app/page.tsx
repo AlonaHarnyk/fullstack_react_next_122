@@ -1,12 +1,15 @@
-import ClickMe from "@/components/ClickMe";
-import styles from "./page.module.css";
+'use client';
+
+import { selectLang, useLangStore } from "@/stores/langStore";
 
 export default function Home() {
+  const lang = useLangStore(selectLang);
+
 
   return (
-      <div className={styles.page}>
-      <p>Home</p>
-      <ClickMe/>
+    <div>
+      <p>Welcome to tasks app!</p>
+      <p>Current language: {lang}</p>
     </div>
   );
 }
