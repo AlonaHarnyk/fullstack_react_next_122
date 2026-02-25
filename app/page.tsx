@@ -1,15 +1,13 @@
-'use client';
+import axios from "axios";
 
-import { selectLang, useLangStore } from "@/stores/langStore";
+axios.defaults.baseURL = "http://localhost:3000/api";
 
-export default function Home() {
-  const lang = useLangStore(selectLang);
-
+export default async function Home() {
+  // const res = await axios.get("/my-first-route");
 
   return (
     <div>
       <p>Welcome to tasks app!</p>
-      <p>Current language: {lang}</p>
     </div>
   );
 }
