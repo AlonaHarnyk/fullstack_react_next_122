@@ -1,30 +1,36 @@
 "use client";
 
-import { selectChangeLang, selectLang, useLangStore } from "@/stores/langStore";
+import { logout } from "@/lib/clientApi";
+import { useAuthStore } from "@/stores/authStore";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function AppHeader() {
-  // const { lang, changeLang } = useLangStore();
-
-  const lang = useLangStore(selectLang);
-  const changeLang = useLangStore(selectChangeLang);
+  const router = useRouter();
+  const { isAuthenticated, user, clearIsAuthenticated } = useAuthStore();
+  const handleLogout = async () => {
+    await logout();
+    clearIsAuthenticated();
+    router.push("/sign-in");
+  };
 
   return (
     <header>
-      <ul style={{ display: "flex", gap: 12, listStyleType: "none" }}>
-        <li>
-          <Link href="/">Home</Link>
-        </li>
-        <li>
-          <Link href="/tasks">Tasks</Link>
-        </li>
-      </ul>
-
-      <select value={lang} onChange={(e) => changeLang(e.target.value)}>
-        <option value="en">EN</option>
-        <option value="uk">UK</option>
-        <option value="pl">PL</option>
-      </select>
+      {isAuthenticated ? (
+        <div>
+          <p>{user?.email}</p>
+          <button onClick={handleLogout}>Logout</button>
+        </div>
+      ) : (
+        <ul>
+          <li>
+            <Link href="/sign-in">Login</Link>
+          </li>
+          <li>
+            <Link href="/sign-up">Sign up</Link>
+          </li>
+        </ul>
+      )}
     </header>
   );
 }

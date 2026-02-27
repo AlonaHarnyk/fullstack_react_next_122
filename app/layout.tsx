@@ -2,13 +2,14 @@ import AppHeader from "@/components/Header/Header";
 import "./globals.css";
 import TanStackProvider from "@/components/TanStackProvider";
 import { Metadata } from "next";
+import AuthProvider from "@/components/AuthProvider";
 
 export const metadata: Metadata = {
-  title: 'Tasks app',
+  title: "App",
   icons: {
-    icon: './icon.png'
+    icon: "./icon.png",
   },
-}
+};
 
 export default function RootLayout({
   children,
@@ -19,8 +20,10 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <TanStackProvider>
-          <AppHeader />
-          {children}
+          <AuthProvider>
+            <AppHeader />
+            {children}
+          </AuthProvider>
         </TanStackProvider>
       </body>
     </html>
